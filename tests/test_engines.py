@@ -79,8 +79,22 @@ def test_leanfinder_extracts_names_from_documentation_links() -> None:
     assert json.loads(_body(fetch.requests[0])) == {"inputs": "q", "top_k": 5}
 
 
+def test_octosearch_posts_the_query_and_reads_hit_names() -> None:
+    fetch = Recorder({"hits": [{"name": "A.b"}, {"name": "C.d"}, {"name": "E"}]})
+    assert engines.OctoSearch(fetch=fetch).search("q", 2) == ["A.b", "C.d"]
+    request = fetch.requests[0]
+    assert request.full_url == "https://search.octo.axiomatic-ai.com/api/search"
+    assert request.get_method() == "POST"
+    assert json.loads(_body(request)) == {"query": "q", "top_k": 2}
+
+
 def test_registry_and_base_engine() -> None:
-    assert set(engines.ENGINES) == {"leanexplore", "leansearch", "leanfinder"}
+    assert set(engines.ENGINES) == {
+        "leanexplore",
+        "leansearch",
+        "leanfinder",
+        "octosearch",
+    }
     assert all(make().name == name for name, make in engines.ENGINES.items())
     with pytest.raises(NotImplementedError):
         engines.Engine().search("q", 1)
