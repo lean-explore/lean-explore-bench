@@ -2,6 +2,9 @@
 
 A benchmark for search engines that find Lean 4 declarations in Mathlib.
 
+[Dataset](https://huggingface.co/datasets/project-numina/lean-explore-bench) ·
+[Leaderboard](https://www.leanexplore.com/research/benchmark)
+
 It has 3,200 queries, each with one or more correct answers, in four equal buckets:
 names and keywords, natural language, formal statements and proof states, and
 questions from Lean Zulip threads. The score is the mean of the four buckets.
@@ -12,21 +15,24 @@ Each test query scores 1/n, where n is the position of the first correct result
 among the first ten, and 0 if there is none (MRR@10). In brackets, the share of
 queries where the first result is correct.
 
-| Bucket | Lean Finder | LeanSearch | LeanExplore | BM25 |
-| --- | ---: | ---: | ---: | ---: |
-| Names and keywords | 0.82 (0.75) | 0.74 (0.62) | 0.66 (0.52) | 0.41 (0.29) |
-| Natural language | 0.93 (0.88) | 0.82 (0.72) | 0.63 (0.48) | 0.21 (0.13) |
-| Formal | 0.92 (0.89) | 0.79 (0.68) | 0.27 (0.14) | 0.46 (0.30) |
-| Real questions | 0.64 (0.56) | 0.56 (0.45) | 0.36 (0.27) | 0.14 (0.10) |
-| **Score** | **0.83 (0.77)** | **0.73 (0.62)** | **0.48 (0.35)** | **0.30 (0.20)** |
+| Bucket | Lumen | Lean Finder | LeanSearch | Octo Search | LeanExplore | BM25 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Names and keywords | 0.94 (0.91) | 0.83 (0.76) | 0.75 (0.63) | 0.70 (0.58) | 0.67 (0.52) | 0.43 (0.31) |
+| Natural language | 0.97 (0.96) | 0.93 (0.88) | 0.82 (0.72) | 0.75 (0.64) | 0.63 (0.48) | 0.22 (0.13) |
+| Formal | 0.97 (0.96) | 0.92 (0.89) | 0.80 (0.69) | 0.71 (0.59) | 0.28 (0.15) | 0.46 (0.30) |
+| Real questions | 0.81 (0.76) | 0.66 (0.58) | 0.58 (0.47) | 0.52 (0.42) | 0.36 (0.27) | 0.15 (0.11) |
+| **Score** | **0.93 (0.90)** | **0.83 (0.78)** | **0.74 (0.63)** | **0.67 (0.56)** | **0.48 (0.36)** | **0.31 (0.21)** |
 
-The three hosted engines were queried from 11 to 13 November 2026.
+Lumen is the development version of LeanExplore, not yet released; the LeanExplore
+column is the current hosted service. LeanExplore, LeanSearch and Lean Finder were
+queried from 11 to 13 November 2026, and Octo Search on 28 November 2026, each with
+its default settings.
 
 ## Use it
 
 ```sh
 pip install git+https://github.com/lean-explore/lean-explore-bench huggingface_hub
-hf download lean-explore/lean-explore-bench --repo-type dataset --local-dir bench
+hf download project-numina/lean-explore-bench --repo-type dataset --local-dir bench
 leb score bench --engine myengine --split test
 ```
 
@@ -56,4 +62,18 @@ query in `bench/queries/test.jsonl`, with the declarations your engine returns.
 | `src/lean_explore_bench/engines/` | One file per engine |
 | `src/lean_explore_bench/builder/` | The code that built the benchmark |
 
-Apache 2.0.
+## Citation
+
+The paper describing the benchmark is being posted to arXiv; the entry below will
+gain its identifier.
+
+```bibtex
+@misc{asher2026leanexplorebench,
+  title  = {{LeanExplore Bench}: A Benchmark for Lean 4 Declaration Search},
+  author = {Asher, Justin and Pellegrino, Pietro},
+  year   = {2026},
+  url    = {https://github.com/lean-explore/lean-explore-bench}
+}
+```
+
+The code is under Apache 2.0 and the dataset under CC BY 4.0.

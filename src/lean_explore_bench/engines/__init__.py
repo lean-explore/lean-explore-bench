@@ -22,12 +22,14 @@ from lean_explore_bench.engines.base import (
 from lean_explore_bench.engines.leanexplore import LeanExplore
 from lean_explore_bench.engines.leanfinder import LeanFinder
 from lean_explore_bench.engines.leansearch import LeanSearch
+from lean_explore_bench.engines.octosearch import OctoSearch
 from lean_explore_bench.engines.runner import read_results, run
 
 ENGINES: dict[str, Callable[[], Engine]] = {
     "leanexplore": LeanExplore,
     "leansearch": LeanSearch,
     "leanfinder": LeanFinder,
+    "octosearch": OctoSearch,
 }
 """The hosted engines, by name."""
 
@@ -44,6 +46,7 @@ __all__ = [
     "LeanExplore",
     "LeanFinder",
     "LeanSearch",
+    "OctoSearch",
     "http_fetch",
     "read_results",
     "run",

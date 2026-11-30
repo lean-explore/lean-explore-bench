@@ -113,8 +113,8 @@ A written query must pass two checks:
 A rejected query is rewritten, with the reason, up to twice. If it still fails, the
 target is dropped and a reserve target takes its place.
 
-**Writers.** Claude Opus wrote 1,294 of the queries. Claude Sonnet 5.5 wrote 946;
-Claude Opus reviewed them, kept 624 and rewrote 322, and a rewrite replaced a query
+**Writers.** Claude Opus 5.5 wrote 1,294 of the queries. Claude Sonnet 5.5 wrote 946;
+Claude Opus 5.5 reviewed them, kept 624 and rewrote 322, and a rewrite replaced a query
 only when the judge accepted it.
 
 ## Real questions
@@ -154,18 +154,23 @@ meaning, so it is not one of the engines compared, but its results were graded w
 the others. Each engine's list was cut at its first labelled answer,
 and candidates outside Mathlib or not established were removed.
 
-Claude Opus graded the 20,141 remaining candidates of 2,669 queries, seeing them in
+Claude Opus 5.5 graded the 20,141 remaining candidates of 2,669 queries, seeing them in
 name order with no engine and no rank. Candidates graded 2 or 3 were added as
 labels: 1,551 answers on 984 queries.
 
-Pooling raised the benchmark score of the three semantic engines by 5 to 8 points
-and changed no ranking.
+The results of Lumen, the development version of LeanExplore, and of Octo Search
+were graded later in the same way and added 280 and 195 answers, for a total of
+2,026 pooled answers on 1,253 queries. A result that an earlier round had rejected
+kept that grade.
+
+Pooling raised the benchmark score (MRR@10) of the four hosted engines by 8 to 12
+points and changed no ranking.
 
 ## Limits
 
 - **No human review.** Queries, acceptance and grades all come from language models.
   Writer and judge are from different model families, but neither is a mathematician.
-- **Pooled labels cover only what four engines returned.** A new engine can return a
+- **Pooled labels cover only what six systems returned.** A new engine can return a
   correct answer that is not labelled, and it counts as a miss until it is graded.
   The BM25 baseline is in this position.
 - **The writer sees LeanExplore's descriptions.** The model that writes a query is
@@ -174,6 +179,10 @@ and changed no ranking.
   index. The real questions bucket does not have this bias.
 - **One library at one date.** Every answer is a Mathlib declaration that existed in
   January 2026.
+- **Engines index different versions of Mathlib.** A correct declaration that an
+  engine returns under a name the July 2026 corpus does not have counts as a miss.
+  On the test split this applies to 7.4% of Octo Search's results, 7.0% of
+  LeanSearch's and 3.9% of Lean Finder's.
 - **Every query has an answer.** There are no queries that nothing answers.
 - **Style, not subject, matches real searches.** Written queries follow the lengths
   and forms of real searches. Their subjects come from sampling Mathlib, not from
@@ -200,7 +209,7 @@ leb-build pool       --corpus lean_explore.db --out data/v1 --shape balanced --e
 leb-build pool       --corpus lean_explore.db --out data/v1 --grades grades.jsonl --judge NAME
 leb score data/v1 --engine leanexplore --split test
 leb-build export     --out data/v1 --to release --card docs/dataset-card.md \
-                   --engine leanexplore leansearch leanfinder bm25
+                   --engine leanexplore leansearch leanfinder octosearch lumen bm25
 ```
 
 `leb-build tasks` and `leb-build submit` export writing tasks for an agent and take its
