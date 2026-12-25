@@ -1,6 +1,5 @@
-from dataclasses import replace
-
 import random
+from dataclasses import replace
 
 from lean_explore_bench.builder import prompts
 from lean_explore_bench.builder.corpus import Declaration
