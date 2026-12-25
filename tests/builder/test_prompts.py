@@ -1,4 +1,5 @@
 import random
+from dataclasses import replace
 
 from lean_explore_bench.builder import prompts
 from lean_explore_bench.builder.corpus import Declaration
@@ -64,7 +65,7 @@ def test_writer_messages_carry_the_declaration_and_the_form() -> None:
 
 
 def test_judge_messages_and_missing_description() -> None:
-    bare = Declaration(**{**DECLARATION.__dict__, "informalization": None})
+    bare = replace(DECLARATION, informalization=None)
     system, user = prompts.judge_messages(bare, "a + b = b + a")
     assert system["content"] == prompts.JUDGE_SYSTEM
     assert str(user["content"]).startswith("Query:\na + b = b + a")
