@@ -2,8 +2,10 @@
 
 A benchmark for search engines that find Lean 4 declarations in Mathlib.
 
-[Dataset](https://huggingface.co/datasets/project-numina/lean-explore-bench) ·
-[Leaderboard](https://www.leanexplore.com/research/benchmark)
+[![Paper](https://img.shields.io/badge/arXiv-2612.00494-b31b1b?logo=arxiv&logoColor=white)](https://arxiv.org/abs/2612.00494)
+[![Dataset](https://img.shields.io/badge/Hugging_Face-Dataset-ffd21e?logo=huggingface)](https://huggingface.co/datasets/project-numina/lean-explore-bench)
+[![Leaderboard](https://img.shields.io/badge/LeanExplore-Leaderboard-2563eb)](https://www.leanexplore.com/research/benchmark)
+[![License](https://img.shields.io/badge/License-Apache_2.0-green)](LICENSE)
 
 It has 3,200 queries, each with one or more correct answers, in four equal buckets:
 names and keywords, natural language, formal statements and proof states, and
@@ -64,15 +66,17 @@ query in `bench/queries/test.jsonl`, with the declarations your engine returns.
 
 ## Citation
 
-The paper describing the benchmark is being posted to arXiv; the entry below will
-gain its identifier.
+The benchmark is described in [our paper](https://arxiv.org/abs/2612.00494).
 
 ```bibtex
 @misc{asher2026leanexplorebench,
-  title  = {{LeanExplore Bench}: A Benchmark for Lean 4 Declaration Search},
-  author = {Asher, Justin and Pellegrino, Pietro},
-  year   = {2026},
-  url    = {https://github.com/lean-explore/lean-explore-bench}
+  title         = {{LeanExplore Bench}: A Benchmark for Lean 4 Declaration Search},
+  author        = {Asher, Justin and Pellegrino, Pietro},
+  year          = {2026},
+  eprint        = {2612.00494},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2612.00494}
 }
 ```
 

@@ -124,11 +124,16 @@ has the details and the known limits.
 CC BY 4.0. The answers are names of declarations in Mathlib, which is under the
 Apache License 2.0.
 
+The benchmark is described in [our paper](https://arxiv.org/abs/2612.00494).
+
 ```bibtex
 @misc{asher2026leanexplorebench,
-  title  = {{LeanExplore Bench}: A Benchmark for Lean 4 Declaration Search},
-  author = {Asher, Justin and Pellegrino, Pietro},
-  year   = {2026},
-  url    = {https://github.com/lean-explore/lean-explore-bench}
+  title         = {{LeanExplore Bench}: A Benchmark for Lean 4 Declaration Search},
+  author        = {Asher, Justin and Pellegrino, Pietro},
+  year          = {2026},
+  eprint        = {2612.00494},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2612.00494}
 }
 ```
